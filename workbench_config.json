@@ -1,0 +1,44 @@
+{
+  "pricing": {
+    "currency": "CNY",
+    "model_input_per_million": 0,
+    "model_output_per_million": 0,
+    "tts_per_10k_chars": 0,
+    "image_capture_per_run": 0,
+    "render_per_minute": 0
+  },
+  "providers": {
+    "rewrite": "openai-compatible",
+    "tts": "volcengine",
+    "image_capture": "chrome"
+  },
+  "tts": {
+    "active_provider": "volcengine",
+    "volcengine": {
+      "endpoint": "https://openspeech.bytedance.com/api/v1/tts",
+      "app_id": "",
+      "cluster": "volcano_tts",
+      "voice_type": "zh_female_shuangkuaisisi_moon_bigtts",
+      "encoding": "mp3",
+      "sample_rate": 24000,
+      "speed_ratio": 1,
+      "volume_ratio": 1,
+      "pitch_ratio": 1,
+      "operation": "query"
+    },
+    "minimax": {
+      "endpoint": "https://api.minimax.chat/v1/t2a_v2",
+      "group_id": "",
+      "model": "speech-02-turbo",
+      "voice_id": "male-qn-qingse",
+      "format": "mp3",
+      "sample_rate": 32000,
+      "speed": 1,
+      "vol": 1,
+      "pitch": 0,
+      "emotion": "neutral",
+      "subtitle_enable": true
+    }
+  },
+  "updated_at": "2026-06-27T11:47:27.701Z"
+}

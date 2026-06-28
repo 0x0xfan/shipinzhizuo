@@ -1,33 +1,59 @@
 {
   "name": "xianyu-style-demo",
   "version": "1.0.0",
-  "description": "My Remotion video",
-  "repository": {},
+  "description": "Knowledge video production workbench",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0x0xfan/shipinzhizuo.git"
+  },
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
-    "@remotion/cli": "4.0.471",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "remotion": "4.0.471",
-    "@remotion/tailwind-v4": "4.0.471",
-    "tailwindcss": "4.0.0"
-  },
-  "devDependencies": {
-    "@remotion/eslint-config-flat": "4.0.471",
-    "@types/react": "19.2.7",
-    "@types/web": "0.0.166",
-    "eslint": "9.19.0",
-    "prettier": "3.8.1",
-    "typescript": "5.9.3"
+    "capcut-cli": "0.9.0",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "sharp": "^0.35.2"
   },
   "scripts": {
-    "dev": "remotion studio",
-    "build": "remotion bundle",
-    "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
-  },
-  "sideEffects": [
-    "*.css"
-  ]
+    "ui:dev": "node scripts/serve-workbench.mjs",
+    "lint": "node --check scripts/serve-workbench.mjs && node --check scripts/jianying-lib.mjs && node --check scripts/jianying-script-contract.mjs && node --check scripts/jianying-bigtext-quality.mjs && node --check scripts/jianying-template-visual-evidence-gates.mjs && node --check scripts/jianying-number-template-capacity.mjs && node --check scripts/catalog-jianying-presets.mjs && node --check scripts/catalog-jianying-templates.mjs && node --check scripts/build-jianying-bigtext-contracts.mjs && node --check scripts/build-jianying-template-behavior-contracts.mjs && node --check scripts/build-jianying-template-visual-feedback.mjs && node --check scripts/build-jianying-template-visual-reel.mjs && node --check scripts/build-jianying-template-replacement-stress-reel.mjs && node --check scripts/build-jianying-render-diagnostic-draft.mjs && node --check scripts/analyze-jianying-static-preview-frame.mjs && node --check scripts/build-jianying-template-visual-evidence-gates.mjs && node --check scripts/build-jianying-template-slot-calibration-reel.mjs && node --check scripts/build-jianying-template-slot-visual-capabilities.mjs && node --check scripts/build-jianying-template-slot-adjustment-rules.mjs && node --check scripts/build-jianying-slot-ocr-review.mjs && node --check scripts/build-jianying-slot-review-decisions.mjs && node --check scripts/build-jianying-slot-reextract-comparison.mjs && node --check scripts/extract-jianying-template-slot-marker-frames.mjs && node --check scripts/build-jianying-template-visual-atlas.mjs && node --check scripts/merge-jianying-template-visual-evidence.mjs && node --check scripts/build-jianying-visual-gate-execution-fixture.mjs && node --check scripts/build-jianying-auto-pool-expansion-queue.mjs && node --check scripts/check-jianying-bigtext-plan.mjs && node --check scripts/test-jianying-template-replacements.mjs && node --check scripts/audit-jianying-template-stability.mjs && node --check scripts/audit-jianying-number-template-capacity.mjs && node --check scripts/audit-jianying-template-calibration-coverage.mjs && node --check scripts/build-jianying-number-template-retest-queue.mjs && node --check scripts/plan-jianying-storyboard.mjs && node --check scripts/plan-jianying-semantic-beats.mjs && node --check scripts/plan-jianying-agent.mjs && node --check scripts/check-jianying-storyboard.mjs && node --check scripts/generate-jianying-draft.mjs && node --check scripts/generate-jianying-agent-draft.mjs && node --check scripts/analyze-exported-video.mjs && node --check scripts/watch-jianying-export.mjs && node --check workbench-ui/app.js",
+    "catalog:jianying-presets": "node scripts/catalog-jianying-presets.mjs",
+    "catalog:jianying-templates": "node scripts/catalog-jianying-templates.mjs",
+    "build:jianying-bigtext-contracts": "node scripts/build-jianying-bigtext-contracts.mjs",
+    "build:jianying-template-behavior-contracts": "node scripts/build-jianying-template-behavior-contracts.mjs",
+    "build:jianying-template-visual-feedback": "node scripts/build-jianying-template-visual-feedback.mjs",
+    "build:jianying-template-visual-reel": "node scripts/build-jianying-template-visual-reel.mjs",
+    "build:jianying-template-replacement-stress-reel": "node scripts/build-jianying-template-replacement-stress-reel.mjs",
+    "build:jianying-render-diagnostic-draft": "node scripts/build-jianying-render-diagnostic-draft.mjs",
+    "analyze:jianying-static-preview-frame": "node scripts/analyze-jianying-static-preview-frame.mjs",
+    "build:jianying-template-visual-evidence-gates": "node scripts/build-jianying-template-visual-evidence-gates.mjs",
+    "build:jianying-template-slot-calibration-reel": "node scripts/build-jianying-template-slot-calibration-reel.mjs",
+    "build:jianying-template-slot-visual-capabilities": "node scripts/build-jianying-template-slot-visual-capabilities.mjs",
+    "build:jianying-template-slot-adjustment-rules": "node scripts/build-jianying-template-slot-adjustment-rules.mjs",
+    "build:jianying-slot-ocr-review": "node scripts/build-jianying-slot-ocr-review.mjs",
+    "build:jianying-slot-review-decisions": "node scripts/build-jianying-slot-review-decisions.mjs",
+    "build:jianying-slot-reextract-comparison": "node scripts/build-jianying-slot-reextract-comparison.mjs",
+    "extract:jianying-template-slot-marker-frames": "node scripts/extract-jianying-template-slot-marker-frames.mjs",
+    "build:jianying-template-visual-atlas": "node scripts/build-jianying-template-visual-atlas.mjs",
+    "merge:jianying-template-visual-evidence": "node scripts/merge-jianying-template-visual-evidence.mjs",
+    "build:jianying-visual-gate-execution-fixture": "node scripts/build-jianying-visual-gate-execution-fixture.mjs",
+    "build:jianying-auto-pool-expansion-queue": "node scripts/build-jianying-auto-pool-expansion-queue.mjs",
+    "audit:jianying-number-template-capacity": "node scripts/audit-jianying-number-template-capacity.mjs",
+    "audit:jianying-template-calibration-coverage": "node scripts/audit-jianying-template-calibration-coverage.mjs",
+    "build:jianying-number-template-retest-queue": "node scripts/build-jianying-number-template-retest-queue.mjs",
+    "check:jianying-bigtext-plan": "node scripts/check-jianying-bigtext-plan.mjs",
+    "audit:jianying-template-stability": "node scripts/audit-jianying-template-stability.mjs",
+    "test:jianying-template-replacements": "node scripts/test-jianying-template-replacements.mjs",
+    "plan:jianying-storyboard": "node scripts/plan-jianying-storyboard.mjs",
+    "plan:jianying-semantic-beats": "node scripts/plan-jianying-semantic-beats.mjs",
+    "plan:jianying-agent": "node scripts/plan-jianying-agent.mjs",
+    "check:jianying-storyboard": "node scripts/check-jianying-storyboard.mjs",
+    "generate:jianying-draft": "node scripts/generate-jianying-draft.mjs",
+    "generate:jianying-agent-draft": "node scripts/generate-jianying-agent-draft.mjs",
+    "analyze:exported-video": "node scripts/analyze-exported-video.mjs",
+    "watch:jianying-export": "node scripts/watch-jianying-export.mjs",
+    "research:init": "node scripts/research-init.mjs",
+    "research:catalog": "node scripts/build-research-catalog.mjs",
+    "research:evidence": "node scripts/build-evidence-map.mjs"
+  }
 }

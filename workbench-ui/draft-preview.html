@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>剪映草稿 JSON 预览</title>
+    <link rel="stylesheet" href="./draft-preview.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Jianying JSON Preview</p>
+          <h1>剪映草稿结构预览</h1>
+        </div>
+        <form class="draft-form" id="draftForm">
+          <label for="draftName">草稿名</label>
+          <input id="draftName" name="draft" placeholder="默认读取最新草稿" />
+          <button type="submit">加载</button>
+        </form>
+      </header>
+
+      <main class="layout">
+        <section class="preview-pane">
+          <div class="stage-toolbar">
+            <div>
+              <strong id="draftTitle">等待加载</strong>
+              <span id="draftMeta"></span>
+            </div>
+            <div class="playback">
+              <button id="playToggle" type="button">播放</button>
+              <span id="timeLabel">00:00.000 / 00:00.000</span>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage" aria-label="近似画面预览">
+              <div class="stage-empty">加载草稿后显示当前时间点的文字层近似位置</div>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <input id="timeSlider" type="range" min="0" max="1" step="0.001" value="0" />
+          </div>
+
+          <div class="summary-grid" id="summaryGrid"></div>
+        </section>
+
+        <aside class="inspect-pane">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>当前场景</h2>
+              <span id="activeSceneLabel"></span>
+            </div>
+            <div id="activeScene" class="detail-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>活跃文本层</h2>
+              <span id="activeTextCount"></span>
+            </div>
+            <div id="activeTexts" class="detail-list"></div>
+          </section>
+        </aside>
+
+        <section class="bottom-pane">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>场景列表</h2>
+              <span id="sceneCount"></span>
+            </div>
+            <div id="sceneList" class="scene-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>模板使用</h2>
+              <span id="templateCount"></span>
+            </div>
+            <div id="templateUsage" class="template-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="./draft-preview.js"></script>
+  </body>
+</html>

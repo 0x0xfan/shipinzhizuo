@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>钱十七口播视频工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">17</div>
+          <div>
+            <h1>钱十七口播工作台</h1>
+            <p>飞书文案 · 风格生成 · 视频生成</p>
+          </div>
+        </div>
+
+        <nav class="steps" aria-label="生产步骤">
+          <button class="step is-active" data-view="copy" type="button"><span>1</span><strong>文案生成</strong></button>
+          <button class="step" data-view="voice" type="button"><span>2</span><strong>语音合成</strong></button>
+          <button class="step" data-view="video" type="button"><span>3</span><strong>视频生成</strong></button>
+        </nav>
+
+        <div class="config-shortcuts" aria-label="配置入口">
+          <label>配置入口</label>
+          <button class="config-link" data-view="styles" type="button">风格库</button>
+          <button class="config-link" data-view="pricing" type="button">模型接口</button>
+          <button class="config-link" data-view="tts-api" type="button">语音接口</button>
+        </div>
+
+        <div class="status-card">
+          <label>当前主线</label>
+          <p>先选生成风格，再导入或粘贴飞书文案，生成口播稿和语音后进入视频生成。</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="toolbar">
+          <div>
+            <p class="eyebrow">当前项目</p>
+            <h2>闲鱼口播视频生成</h2>
+          </div>
+          <div class="toolbar-actions">
+            <button class="primary-button" id="nextStep" type="button">下一步</button>
+          </div>
+        </section>
+
+        <section class="view is-active" id="view-copy">
+          <div class="feishu-row">
+            <label for="feishuUrl">飞书文档链接</label>
+            <input id="feishuUrl" type="url" placeholder="粘贴飞书链接；读取后会写入左侧原文案" />
+            <button class="secondary-button" id="importFeishu" type="button">读取飞书并预览</button>
+          </div>
+
+          <div class="style-picker-row">
+            <label for="styleSelector">生成风格</label>
+            <select id="styleSelector">
+              <option value="qian17_dense">钱十七密集口播</option>
+            </select>
+            <button class="ghost-button" id="openStyleLibrary" type="button">编辑风格</button>
+            <span id="stylePickerHint">当前文案会按选中的风格生成。</span>
+          </div>
+
+          <div class="feishu-preview" id="feishuPreview" hidden>
+            <div class="preview-status">
+              <div>
+                <p class="eyebrow">飞书预览状态</p>
+                <strong id="feishuStatus">等待读取链接</strong>
+                <span id="feishuHelp">成功读取后会写入左侧原文，并保留飞书内嵌图片上下文。</span>
+              </div>
+              <div class="preview-actions">
+                <a class="ghost-link" id="openFeishuLink" target="_blank" rel="noreferrer">打开飞书原文</a>
+                <button class="secondary-button" id="confirmSourceCopy" type="button" disabled>等待飞书正文导入</button>
+              </div>
+            </div>
+            <iframe id="feishuFrame" title="飞书原文预览"></iframe>
+            <div class="import-result" id="importResult" hidden>
+              <div class="import-result-text" id="importResultText"></div>
+              <div class="asset-strip" id="assetStrip"></div>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <article class="script-panel">
+              <header>
+                <div><p class="eyebrow">左侧</p><h3>飞书原文</h3></div>
+                <span class="counter" id="sourceCounter">3 段</span>
+              </header>
+              <textarea id="sourceCopy">我最近发现一个闲鱼小项目：手机数据恢复。
+很多人手机照片、微信记录、文件误删以后，第一反应就是搜怎么恢复。
+这个项目不能乱承诺，核心是把合规资料、工具入口、操作步骤整理清楚。</textarea>
+            </article>
+
+            <div class="arrow-column">
+              <span>→</span>
+              <button class="rewrite-button" id="rewriteCopy" type="button">改写</button>
+              <small>模型改写</small>
+            </div>
+
+            <article class="script-panel revised">
+              <header>
+                <div><p class="eyebrow">右侧</p><h3>钱十七风格口播</h3></div>
+                <span class="counter" id="rewriteStatus">待改写</span>
+              </header>
+              <textarea id="revisedCopy">改写后会生成可配音的口播正文，并同步生成后续画面规划可用的结构化段落。</textarea>
+              <div class="structure-panel">
+                <div class="structure-panel-head">
+                  <div><p class="eyebrow">结构输出</p><h4>段落、画面大字、重点词</h4></div>
+                  <span id="structureStatus">等待改写</span>
+                </div>
+                <div class="structure-card-list" id="videoStructure">
+                  <article class="structure-card is-empty">
+                    <strong>改写后会在这里生成语义段落</strong>
+                    <p>这些段落会继续用于语音合成和后续画面规划。</p>
+                  </article>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-voice">
+          <div class="section-head">
+            <div><p class="eyebrow">第 2 步</p><h3>语音合成配置</h3></div>
+            <div class="button-row">
+              <button class="secondary-button" id="saveVoiceConfig" type="button">保存语音配置</button>
+            </div>
+          </div>
+          <div class="config-notice" id="voiceConfigStatus">文案改写后，先在这里选择这条视频使用的语音服务、音色和语速。后续声音节点会读取口播稿生成配音和时间轴。</div>
+          <div class="voice-grid">
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">语音服务</p><h4>本条视频用哪个语音</h4></div></header>
+              <label>
+                <span>语音服务</span>
+                <select id="voiceTtsProvider">
+                  <option value="volcengine">火山引擎</option>
+                  <option value="minimax">MiniMax</option>
+                </select>
+              </label>
+              <small>这里保存的是本条视频的默认合成参数；密钥和令牌在“语音接口”配置页填写。</small>
+            </article>
+
+            <article class="settings-panel provider-panel" data-tts-provider-card="volcengine">
+              <header><div><p class="eyebrow">火山引擎</p><h4>火山语音参数</h4></div></header>
+              <div class="form-grid">
+                <label><span>业务集群</span><input id="voiceVolcCluster" type="text" placeholder="volcano_tts" /></label>
+                <label><span>音色标识</span><input id="voiceVolcVoiceType" type="text" placeholder="zh_female_shuangkuaisisi_moon_bigtts" /></label>
+                <label><span>音频格式</span><select id="voiceVolcEncoding"><option value="mp3">MP3 音频</option><option value="wav">WAV 音频</option><option value="pcm">PCM 原始音频</option><option value="ogg_opus">流式压缩音频</option></select></label>
+                <label><span>采样率</span><input id="voiceVolcSampleRate" type="number" min="8000" step="1000" placeholder="24000" /></label>
+                <label><span>语速</span><input id="voiceVolcSpeed" type="number" min="0.2" max="3" step="0.05" /></label>
+                <label><span>音量</span><input id="voiceVolcVolume" type="number" min="0.1" max="3" step="0.05" /></label>
+                <label><span>音高</span><input id="voiceVolcPitch" type="number" min="0.1" max="3" step="0.05" /></label>
+                <label><span>操作类型</span><input id="voiceVolcOperation" type="text" placeholder="query" /></label>
+              </div>
+              <small>火山音色按文档填写音色标识；默认示例只是占位，实际以你账号可用音色为准。</small>
+            </article>
+
+            <article class="settings-panel provider-panel" data-tts-provider-card="minimax">
+              <header><div><p class="eyebrow">MiniMax</p><h4>MiniMax 语音参数</h4></div></header>
+              <div class="form-grid">
+                <label><span>模型</span><input id="voiceMinimaxModel" type="text" placeholder="speech-02-turbo" /></label>
+                <label><span>音色标识</span><input id="voiceMinimaxVoiceId" type="text" placeholder="male-qn-qingse" /></label>
+                <label><span>音频格式</span><select id="voiceMinimaxFormat"><option value="mp3">MP3 音频</option><option value="wav">WAV 音频</option><option value="pcm">PCM 原始音频</option></select></label>
+                <label><span>采样率</span><input id="voiceMinimaxSampleRate" type="number" min="8000" step="1000" placeholder="32000" /></label>
+                <label><span>语速</span><input id="voiceMinimaxSpeed" type="number" min="0.5" max="2" step="0.05" /></label>
+                <label><span>音量</span><input id="voiceMinimaxVolume" type="number" min="0" max="10" step="0.1" /></label>
+                <label><span>音高</span><input id="voiceMinimaxPitch" type="number" min="-12" max="12" step="1" /></label>
+                <label><span>情绪</span><input id="voiceMinimaxEmotion" type="text" placeholder="neutral" /></label>
+                <label class="checkbox-field"><input id="voiceMinimaxSubtitle" type="checkbox" /><span>请求字幕/时间戳</span></label>
+              </div>
+              <small>MiniMax 音色按文档填写音色标识，可填官方音色或你账号里的克隆音色标识。</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-video">
+          <div class="section-head">
+            <div><p class="eyebrow">第 3 步</p><h3>视频生成</h3></div>
+            <div class="button-row">
+              <button class="primary-button" id="generateVideo" type="button">生成视频</button>
+            </div>
+          </div>
+          <div class="config-notice" id="videoGenerationStatus">语音配置完成后，这里会承接 Remotion 画面规划、素材插入、预览和导出。</div>
+          <div class="style-picker-row video-style-picker">
+            <label for="videoStyleSelector">视频风格</label>
+            <select id="videoStyleSelector">
+              <option value="qian17_dense">钱十七密集口播</option>
+            </select>
+            <button class="ghost-button" id="openVideoStyleLibrary" type="button">编辑风格</button>
+            <span id="videoStyleHint">视频画面会按选中的视觉风格生成。</span>
+          </div>
+          <div class="render-panel">
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">输入</p><h4>生成输入</h4></div></header>
+              <p>使用文案生成后的结构化段落、口播正文、语音配置和飞书图片上下文，生成横屏视频画面。</p>
+              <div class="material-review-tags">
+                <span>文案结构</span>
+                <span>语音时间轴</span>
+                <span>素材插入</span>
+              </div>
+            </article>
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">输出</p><h4>输出目标</h4></div></header>
+              <p>下一阶段接入 Remotion 后，这里会显示预览地址、渲染状态和 MP4 输出路径。</p>
+              <div class="config-notice render-status" id="videoOutputStatus">等待接入视频生成接口。</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-styles">
+          <div class="section-head">
+            <div><p class="eyebrow">风格库</p><h3>风格库</h3></div>
+            <button class="secondary-button" type="button" id="saveStylePreset">保存风格</button>
+          </div>
+          <div class="config-notice" id="styleStatus">正在读取风格库...</div>
+          <div class="style-editor">
+            <aside class="style-list" id="stylePresetList"></aside>
+            <section class="style-form">
+              <div class="style-meta-form">
+                <div class="form-grid">
+                  <label><span>风格名称</span><input id="styleName" type="text" /></label>
+                  <label><span>风格 ID</span><input id="styleId" type="text" /></label>
+                </div>
+              </div>
+
+              <article class="style-block">
+                <header>
+                  <div>
+                    <p class="eyebrow">文案风格</p>
+                    <h4>文案风格</h4>
+                  </div>
+                  <span>来自风格拆解项目</span>
+                </header>
+                <label><span>提示词来源</span><input id="styleCopySource" type="text" /></label>
+                <label><span>文案提示词</span><textarea id="styleCopyPrompt"></textarea></label>
+                <label><span>负面提示词 / 禁止项</span><textarea id="styleNegativePrompt"></textarea></label>
+              </article>
+
+              <article class="style-block">
+                <header>
+                  <div>
+                    <p class="eyebrow">画面风格</p>
+                    <h4>画面风格</h4>
+                  </div>
+                  <span>Remotion 画面固定规则</span>
+                </header>
+                <div class="style-visual-grid">
+                  <div class="style-background-preview">
+                    <img id="styleBackgroundPreview" alt="背景图预览" />
+                    <small>背景图预览</small>
+                  </div>
+                  <div class="form-grid">
+                    <label><span>视觉风格名</span><input id="styleVisualName" type="text" /></label>
+                    <label><span>Remotion 合成名称</span><input id="styleRemotionComposition" type="text" /></label>
+                    <label><span>背景图路径</span><input id="styleBackground" type="text" /></label>
+                    <label><span>参考帧路径</span><input id="styleVisualReferenceFrame" type="text" /></label>
+                    <label><span>参考视频路径</span><input id="styleVisualReferenceVideo" type="text" /></label>
+                    <label><span>来源项目</span><input id="styleVisualSourceProject" type="text" /></label>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    <span>默认模板偏好</span>
+                    <select id="styleTemplateBias">
+                      <option value="evidence_first">证据优先</option>
+                      <option value="step_first">步骤优先</option>
+                      <option value="big_text_first">大字优先</option>
+                      <option value="balanced">均衡</option>
+                    </select>
+                  </label>
+                  <label><span>画布规范</span><input id="styleVisualCanvas" type="text" /></label>
+                </div>
+                <label><span>背景规则</span><textarea id="styleBackgroundRecipe"></textarea></label>
+                <label><span>色彩规范</span><textarea id="styleVisualPalette"></textarea></label>
+                <label><span>版式规范</span><textarea id="styleVisualLayout"></textarea></label>
+                <label><span>字体规范</span><textarea id="styleVisualTypography"></textarea></label>
+                <label><span>素材展示规则</span><textarea id="styleVisualMaterialRules"></textarea></label>
+                <label><span>动效规则</span><textarea id="styleVisualMotion"></textarea></label>
+                <label><span>字幕规则</span><textarea id="styleVisualSubtitleRules"></textarea></label>
+                <label><span>画面生成提示词</span><textarea id="styleVisualPrompt"></textarea></label>
+                <label><span>画面禁止项</span><textarea id="styleVisualNegativePrompt"></textarea></label>
+              </article>
+              <div class="style-hidden-fields" aria-hidden="true">
+                <input id="styleCharacter" type="hidden" />
+                <input id="styleLogo" type="hidden" />
+                <input id="styleBgm" type="hidden" />
+                <input id="styleSfxDir" type="hidden" />
+                <select id="styleBgmMood" tabindex="-1">
+                  <option value="light_push">轻推进</option>
+                  <option value="calm_tutorial">低存在感教程</option>
+                  <option value="warning_clean">克制警示</option>
+                  <option value="fast_info">快节奏信息流</option>
+                </select>
+                <select id="styleWatermark" tabindex="-1">
+                  <option value="off">关闭</option>
+                  <option value="logo_only">只放 Logo</option>
+                  <option value="corner_name">右下角名称</option>
+                </select>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-pricing">
+          <div class="section-head">
+            <div><p class="eyebrow">价格与接口</p><h3>价格与接口配置</h3></div>
+            <div class="button-row">
+              <button class="ghost-button" id="testAiConfig" type="button">测试模型连接</button>
+              <button class="primary-button" id="savePricingConfig" type="button">保存配置</button>
+            </div>
+          </div>
+          <div class="config-notice" id="pricingStatus">正在读取本地配置...</div>
+          <div class="pricing-grid">
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">模型改写</p><h4>模型接口</h4></div><span class="counter" id="apiKeyStatus">未检测</span></header>
+              <label><span>接口密钥</span><input id="openaiApiKey" type="password" autocomplete="off" placeholder="粘贴 OPENAI_API_KEY；留空则保留原配置" /></label>
+              <label><span>接口地址</span><input id="openaiBaseUrl" type="url" placeholder="https://api.openai.com/v1" /></label>
+              <label><span>模型名</span><input id="openaiModel" type="text" placeholder="gpt-4.1" /></label>
+            </article>
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">价格估算</p><h4>单价估算</h4></div></header>
+              <div class="pricing-fields">
+                <label><span>币种</span><select id="pricingCurrency"><option value="CNY">CNY</option><option value="USD">USD</option></select></label>
+                <label><span>输入 / 百万计费单位</span><input id="modelInputPrice" type="number" min="0" step="0.0001" /></label>
+                <label><span>输出 / 百万计费单位</span><input id="modelOutputPrice" type="number" min="0" step="0.0001" /></label>
+                <label><span>语音合成 / 万字</span><input id="ttsPrice" type="number" min="0" step="0.0001" /></label>
+              </div>
+            </article>
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">服务选择</p><h4>服务选择</h4></div></header>
+              <label><span>文案改写</span><select id="rewriteProvider"><option value="openai-compatible">OpenAI 兼容接口</option></select></label>
+              <label><span>语音合成</span><select id="ttsProvider"><option value="volcengine">火山引擎</option><option value="minimax">MiniMax</option></select></label>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-tts-api">
+          <div class="section-head">
+            <div><p class="eyebrow">语音接口</p><h3>语音合成接口配置</h3></div>
+            <button class="primary-button" id="saveTtsApiConfig" type="button">保存语音接口</button>
+          </div>
+          <div class="config-notice" id="ttsApiStatus">密钥和令牌只写入本地 .env.local，页面读取时只显示是否已配置和掩码。</div>
+          <div class="pricing-grid tts-api-grid">
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">MiniMax</p><h4>MiniMax 语音合成</h4></div><span class="counter" id="minimaxKeyStatus">未检测</span></header>
+              <label><span>接口密钥</span><input id="minimaxApiKey" type="password" autocomplete="off" placeholder="留空则保留原配置" /></label>
+              <label><span>用户组标识</span><input id="minimaxGroupId" type="text" placeholder="MiniMax 用户组标识" /></label>
+              <label><span>接口地址</span><input id="minimaxEndpoint" type="url" placeholder="https://api.minimax.chat/v1/t2a_v2" /></label>
+              <label><span>默认音色标识</span><input id="ttsApiMinimaxVoiceId" type="text" placeholder="male-qn-qingse" /></label>
+              <small>请求时使用接口密钥并携带用户组标识；音色会写入 MiniMax 的音色字段。</small>
+            </article>
+
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">火山引擎</p><h4>火山引擎语音合成</h4></div><span class="counter" id="volcKeyStatus">未检测</span></header>
+              <label><span>访问令牌</span><input id="volcAccessToken" type="password" autocomplete="off" placeholder="留空则保留原配置" /></label>
+              <label><span>应用标识</span><input id="volcAppId" type="text" placeholder="火山引擎应用标识" /></label>
+              <label><span>接口地址</span><input id="volcEndpoint" type="url" placeholder="https://openspeech.bytedance.com/api/v1/tts" /></label>
+              <label><span>默认音色标识</span><input id="ttsApiVolcVoiceType" type="text" placeholder="zh_female_shuangkuaisisi_moon_bigtts" /></label>
+              <label><span>业务集群</span><input id="ttsApiVolcCluster" type="text" placeholder="volcano_tts" /></label>
+              <small>请求体会使用应用标识、访问令牌、业务集群、音色标识和音频参数；音色以你账号可用配置为准。</small>
+            </article>
+
+            <article class="settings-panel">
+              <header><div><p class="eyebrow">文档</p><h4>接口文档</h4></div></header>
+              <a class="ghost-link" href="https://platform.minimaxi.com/docs/api-reference/speech-t2a-http" target="_blank" rel="noreferrer">MiniMax 语音合成文档</a>
+              <a class="ghost-link" href="https://www.volcengine.com/docs/6561/2532486?lang=zh" target="_blank" rel="noreferrer">火山引擎语音合成文档</a>
+              <small>本页只负责保存配置，不在这里展示明文密钥。真实合成节点需要先用短句做连通性测试，再进入全量视频生产。</small>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

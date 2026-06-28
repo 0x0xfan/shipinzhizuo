@@ -1,7 +1,25 @@
-node_modules
-dist
+node_modules/
+dist/
 .DS_Store
-.env
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Local credentials. Keep .env.example tracked.
+.env
+.env.*
+!.env.example
+
+# Generated media, browser profiles, Feishu imports, rewrite runs, and draft exports.
+out/
+work/
+workbench_imports/
+workbench_rewrites/
+workbench_trials/
+jianying_drafts/
+.cleanup_archive/
+
+# Generated Jianying evidence/catalog snapshots contain local paths and can be rebuilt.
+jianying_*.json
+
+# Temporary OS/editor files.
+Thumbs.db
+*.tmp
+*.log
